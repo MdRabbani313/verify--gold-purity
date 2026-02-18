@@ -1,0 +1,20 @@
+{
+  "name": "gold-purity-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online gold purity verification calculator with owner-controlled OTP activation.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.7",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.5.0",
+    "twilio": "^5.8.2",
+    "uuid": "^9.0.1"
+  }
+}

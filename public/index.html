@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gold Purity Verification (OTP Controlled)</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <h1 id="t_title">Gold Purity Verification</h1>
+          <p id="t_subtitle">Owner-controlled OTP • One-time activation per calculation</p>
+        </div>
+        <div class="row" style="justify-content:flex-end">
+          <span class="chip" id="chip_credits">Credits: …</span>
+          <select class="select" id="lang">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+          </select>
+          <a class="chip" href="/admin.html" id="t_admin">Admin</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="hd">
+            <div>
+              <h2 id="t_step1">Step 1: Activation OTP (Customer Use)</h2>
+              <div class="sub" id="t_step1_sub">
+                Customer requests an OTP. The OTP goes to the owner mobile. Owner gives OTP to the customer to unlock exactly one calculation.
+              </div>
+            </div>
+            <span class="badge" id="chip_activation">Locked</span>
+          </div>
+          <div class="bd">
+            <div id="setupBox" class="msg err" style="display:none"></div>
+
+            <div id="setupCard" style="display:none">
+              <div class="msg err" id="t_setup_note">
+                Owner phone is not configured yet. Please do one-time setup below (owner only).
+              </div>
+              <div class="row">
+                <div class="col">
+                  <label class="label" id="t_owner_phone_lbl">Owner mobile number</label>
+                  <input class="input" id="setupPhone" placeholder="+91XXXXXXXXXX" />
+                  <div class="help" id="t_owner_phone_help">Use international format (example: +91…)</div>
+                </div>
+                <div class="col">
+                  <label class="label" id="t_pure_density_lbl">Pure gold density constant</label>
+                  <input class="input" id="setupDensity" placeholder="19.24" />
+                  <div class="help" id="t_pure_density_help">Default 19.24 to match your sample result.</div>
+                </div>
+              </div>
+              <div class="btns">
+                <button class="btn primary" id="btnSetup">Save Setup</button>
+              </div>
+              <div class="msg" id="setupMsg" style="display:none"></div>
+              <hr style="border:0;border-top:1px solid rgba(255,255,255,.08);margin:16px 0" />
+            </div>
+
+            <div class="btns">
+              <button class="btn primary" id="btnRequestOtp">Request OTP (Send to owner)</button>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <div class="col">
+                <label class="label" id="t_enter_otp_lbl">Enter OTP given by owner</label>
+                <input class="input" id="otp" inputmode="numeric" placeholder="6-digit OTP" />
+              </div>
+              <div class="col" style="align-self:flex-end">
+                <div class="btns" style="margin-top:0">
+                  <button class="btn good" id="btnVerifyOtp">Verify OTP</button>
+                </div>
+              </div>
+            </div>
+            <div class="msg" id="otpMsg" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <div>
+              <h2 id="t_step2">Step 2: Enter Weights</h2>
+              <div class="sub" id="t_step2_sub">
+                Enter air weight and water weight loss (your sample uses water loss value).
+              </div>
+            </div>
+            <span class="badge" id="chip_density">ρ=…</span>
+          </div>
+          <div class="bd">
+            <div class="row">
+              <div class="col">
+                <label class="label" id="t_air_lbl">1st Air weight (g)</label>
+                <input class="input" id="airWeight" inputmode="decimal" placeholder="25.00" />
+              </div>
+              <div class="col">
+                <label class="label" id="t_water_lbl">2nd Water weight / loss (g)</label>
+                <input class="input" id="waterLoss" inputmode="decimal" placeholder="1.410" />
+                <div class="help" id="t_water_help">If you measure “weight in water” differently, tell me—this formula expects the loss value.</div>
+              </div>
+            </div>
+            <div class="btns">
+              <button class="btn primary" id="btnCalc" disabled>Calculate Purity</button>
+              <button class="btn" id="btnFillSample">Fill sample values</button>
+            </div>
+            <div class="msg" id="calcMsg" style="display:none"></div>
+
+            <div style="margin-top:14px" id="resultBox" style="display:none">
+              <div class="kpi">
+                <div class="box">
+                  <div class="t" id="t_kpi_q">Quotient (Q)</div>
+                  <div class="v" id="kpiQ">—</div>
+                  <div class="s" id="kpiQFormula">Q = Air ÷ WaterLoss</div>
+                </div>
+                <div class="box">
+                  <div class="t" id="t_kpi_p">Purity %</div>
+                  <div class="v" id="kpiP">—</div>
+                  <div class="s" id="kpiPFormula">Purity% = Q ÷ ρ × 100</div>
+                </div>
+                <div class="box">
+                  <div class="t" id="t_kpi_k">Karat (exact)</div>
+                  <div class="v" id="kpiKExact">—</div>
+                  <div class="s" id="t_kpi_k_sub">24 × Purity%</div>
+                </div>
+                <div class="box">
+                  <div class="t" id="t_kpi_label">Karat (nearest)</div>
+                  <div class="v" id="kpiKLabel">—</div>
+                  <div class="s" id="t_kpi_label_sub">Rounded to common trade labels</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column:1 / -1">
+          <div class="hd">
+            <div>
+              <h2 id="t_table">Standard Gold Purity Reference</h2>
+              <div class="sub" id="t_table_sub">Common karat labels and typical purity percentages used in trade (reference only).</div>
+            </div>
+          </div>
+          <div class="bd">
+            <table>
+              <thead>
+                <tr>
+                  <th id="t_th_k">Karat</th>
+                  <th id="t_th_pct">Purity % (typical)</th>
+                  <th id="t_th_note">Note</th>
+                </tr>
+              </thead>
+              <tbody id="refTable"></tbody>
+            </table>
+            <div class="footer" id="t_footer">
+              This is a calculation tool. For legal certification / hallmarking, follow local BIS (India) or your country standards. Hollow jewelry, stones, and air gaps can affect density-based results.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+

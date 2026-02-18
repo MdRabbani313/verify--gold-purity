@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin • Gold Purity App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <h1>Admin Dashboard</h1>
+          <p>Login via OTP • Manage credits & density • View recent activity</p>
+        </div>
+        <div class="row" style="justify-content:flex-end">
+          <a class="chip" href="/">Calculator</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="hd">
+            <div>
+              <h2>Admin login (OTP)</h2>
+              <div class="sub">OTP is sent to the owner mobile number.</div>
+            </div>
+            <span class="badge" id="loginState">Logged out</span>
+          </div>
+          <div class="bd">
+            <div class="btns">
+              <button class="btn primary" id="btnReq">Send login OTP</button>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <div class="col">
+                <label class="label">Enter OTP</label>
+                <input class="input" id="otp" inputmode="numeric" placeholder="6-digit OTP" />
+              </div>
+              <div class="col" style="align-self:flex-end">
+                <div class="btns" style="margin-top:0">
+                  <button class="btn good" id="btnVerify">Login</button>
+                </div>
+              </div>
+            </div>
+            <div class="msg" id="msg" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <div>
+              <h2>Settings</h2>
+              <div class="sub">Credits are deducted on every activation verification (pay-per-use).</div>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="row">
+              <div class="col">
+                <label class="label">Credits</label>
+                <input class="input" id="credits" inputmode="numeric" />
+              </div>
+              <div class="col">
+                <label class="label">Pure gold density constant (ρ)</label>
+                <input class="input" id="density" inputmode="decimal" />
+                <div class="help">Default is 19.24 to match the sample result you provided.</div>
+              </div>
+            </div>
+            <div class="btns">
+              <button class="btn primary" id="btnSave">Save settings</button>
+              <button class="btn" id="btnRefresh">Refresh</button>
+            </div>
+            <div class="msg" id="settingsMsg" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column:1 / -1">
+          <div class="hd">
+            <div>
+              <h2>Recent activity</h2>
+              <div class="sub">Latest activations and calculations (most recent first).</div>
+            </div>
+          </div>
+          <div class="bd">
+            <h3 style="margin:0 0 10px;font-size:14px;color:var(--muted)">Activations</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Created</th>
+                  <th>Expires</th>
+                  <th>Remaining uses</th>
+                </tr>
+              </thead>
+              <tbody id="actRows"></tbody>
+            </table>
+
+            <div style="height:12px"></div>
+
+            <h3 style="margin:0 0 10px;font-size:14px;color:var(--muted)">Calculations</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Air</th>
+                  <th>Water loss</th>
+                  <th>Q</th>
+                  <th>Purity %</th>
+                  <th>Karat</th>
+                </tr>
+              </thead>
+              <tbody id="calcRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>
+
